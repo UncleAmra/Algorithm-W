@@ -23,14 +23,14 @@ $\mathcal{W} : \mathit{TypEnv} \times \mathit{Expr} \to \mathit{Subst} \times \m
 \mathcal{W}(\Gamma, \lambda x.e) &= \text{let } (S_1, \tau_1) = \mathcal{W}(\Gamma + x{:}\beta,\ e) && \text{new } \beta \\
 &\quad\ \text{in } (S_1,\ S_1\beta \to \tau_1) \\[4pt]
 \mathcal{W}(\Gamma, e_1\ e_2) &= \text{let } (S_1, \tau_1) = \mathcal{W}(\Gamma, e_1) \\
-&\quad\ \phantom{\text{let }} (S_2, \tau_2) = \mathcal{W}(S_1\Gamma, e_2) \\
-&\quad\ \phantom{\text{let }} S_3 = \mathcal{U}(S_2\tau_1,\ \tau_2 \to \beta) && \text{new } \beta \\
+&\quad\ \quad\ (S_2, \tau_2) = \mathcal{W}(S_1\Gamma, e_2) \\
+&\quad\ \quad\ S_3 = \mathcal{U}(S_2\tau_1,\ \tau_2 \to \beta) && \text{new } \beta \\
 &\quad\ \text{in } (S_3 S_2 S_1,\ S_3\beta) \\[4pt]
 \mathcal{W}(\Gamma, (e_1, e_2)) &= \text{let } (S_1, \tau_1) = \mathcal{W}(\Gamma, e_1) \\
-&\quad\ \phantom{\text{let }} (S_2, \tau_2) = \mathcal{W}(S_1\Gamma, e_2) \\
+&\quad\ \quad\ (S_2, \tau_2) = \mathcal{W}(S_1\Gamma, e_2) \\
 &\quad\ \text{in } (S_2 S_1,\ S_2\tau_1 \times \tau_2) \\[4pt]
 \mathcal{W}(\Gamma, \texttt{let } x = e_1 \texttt{ in } e_2) &= \text{let } (S_1, \tau_1) = \mathcal{W}(\Gamma, e_1) \\
-&\quad\ \phantom{\text{let }} (S_2, \tau_2) = \mathcal{W}(S_1\Gamma + x{:}\mathit{Clos}_{S_1\Gamma}(\tau_1),\ e_2) \\
+&\quad\ \quad\ (S_2, \tau_2) = \mathcal{W}(S_1\Gamma + x{:}\mathit{Clos}_{S_1\Gamma}(\tau_1),\ e_2) \\
 &\quad\ \text{in } (S_2 S_1,\ \tau_2)
 \end{aligned}
 ```
